@@ -78,11 +78,12 @@ public class Polynomial {
 	 */
 	public Polynomial adds(Polynomial polynomial) {
 		int max = Math.max(coeffs.length, polynomial.coeffs.length);
-		int min = Math.min(coeffs.length, polynomial.coeffs.length);
+		// int min = Math.min(coeffs.length, polynomial.coeffs.length);
 
 		Polynomial sum = new Polynomial(Arrays.copyOf(coeffs, max));
-		for (int i = 0; i < min; i++) {
-			coeffs[i] += polynomial.coeffs[i];
+		for (int i = 0; i < sum.coeffs.length; i++) {
+			if (i < polynomial.coeffs.length)
+				sum.coeffs[i] += polynomial.coeffs[i];
 		}
 		return sum;
 	}
