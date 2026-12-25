@@ -80,11 +80,11 @@ public class Polynomial {
 		int max = Math.max(coeffs.length, polynomial.coeffs.length);
 		int min = Math.min(coeffs.length, polynomial.coeffs.length);
 
-		coeffs = Arrays.copyOf(coeffs, max);
+		Polynomial sum = new Polynomial(Arrays.copyOf(coeffs, max));
 		for (int i = 0; i < min; i++) {
 			coeffs[i] += polynomial.coeffs[i];
 		}
-		return null;
+		return sum;
 	}
 
 	/*
@@ -94,10 +94,11 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
+		Polynomial resPolynomial = new Polynomial(Arrays.copyOf(coeffs, coeffs.length));
 		for (int i = 0; i < coeffs.length; i++) {
-			coeffs[i] *= a;
+			resPolynomial.coeffs[i] *= a;
 		}
-		return null;
+		return resPolynomial;
 	}
 
 	/*
@@ -106,7 +107,7 @@ public class Polynomial {
 	public double computePolynomial(double x) {
 		double result = 0;
 		for (int i = 0; i < coeffs.length; i++) {
-			result += coeffs[i] * x;
+			result += coeffs[i] * Math.pow(x, i);
 		}
 		return result;
 	}
